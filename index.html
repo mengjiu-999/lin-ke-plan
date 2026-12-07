@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f6bdb">
+<title>林克提分计划 · 2026.12.7–2027.1.16</title>
+<style>
+:root{
+  --bg:#f7f8fb; --surface:#fff; --soft:#f0f2f7; --line:#e3e6ee; --line2:#cfd4df;
+  --text:#1b2432; --muted:#6a7383; --accent:#4f6bdb; --accent2:#e8edff;
+  --ok:#2f855a; --warn:#b7791f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:40px}
+.page{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.hdr{padding:6px 2px 14px}
+.hdr h1{margin:0;font-size:21px;font-weight:750;letter-spacing:-.01em}
+.hdr .sub{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.slabel{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.03em;margin:0 0 6px}
+.redlines{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.redlines ol{margin:0;padding-left:18px}
+.redlines li{margin:4px 0;font-size:13.5px}
+.ref{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.ref summary{padding:11px 14px;font-weight:650;font-size:14px;cursor:pointer;list-style:none}
+.ref summary::-webkit-details-marker{display:none}
+.ref summary::before{content:"▸ ";color:var(--muted)}
+.ref[open] summary::before{content:"▾ "}
+.refbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+.refbody h3{font-size:13px;margin:12px 0 6px;color:var(--accent)}
+.refbody ul{margin:0;padding-left:16px}
+.refbody li{margin:6px 0;font-size:12.5px;line-height:1.55}
+.muted{color:var(--muted)}
+.week{margin-bottom:16px}
+.week-title{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;padding-left:2px;display:flex;align-items:center;gap:8px}
+.week-title .cnt{font-weight:500;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:7px 6px;min-height:74px;display:flex;flex-direction:column;gap:2px;cursor:pointer;transition:border-color .15s,background .15s;position:relative}
+.cell:active{background:var(--soft)}
+.cell .d{font-weight:750;font-size:13.5px;letter-spacing:-.01em}
+.cell .wd{font-size:10.5px;color:var(--muted)}
+.cell .ls{font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:auto;word-break:break-all}
+.cell .badge{position:absolute;top:5px;right:5px;font-size:9px;line-height:1.5;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600}
+.cell .prog{font-size:9.5px;color:var(--muted);margin-top:2px}
+.cell.today{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent) inset;background:#fbfcff}
+.cell.past{opacity:.55}
+.cell.sel{border-color:var(--accent);background:var(--accent2)}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:8px}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dtitle{font-weight:750;font-size:14px;line-height:1.45}
+.copybtn{flex:0 0 auto;border:1px solid var(--line2);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--text);cursor:pointer;font-family:inherit}
+.copybtn:active{background:var(--soft)}
+.copybtn.done{border-color:var(--ok);color:var(--ok)}
+.dmeta{margin-top:2px;font-size:11.5px;color:var(--muted)}
+.dmeta .w{color:var(--accent);font-weight:600;margin-right:8px}
+.watch{background:var(--soft);border:1px dashed var(--line2);border-radius:9px;padding:9px 11px;margin:10px 0}
+.watch-title{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.watch ul{margin:0;padding-left:0;list-style:none}
+.watch li{margin:3px 0;font-size:12.5px;color:#4a5160}
+.seg{margin-top:12px}
+.seg-title{font-weight:700;font-size:13px;margin-bottom:3px}
+.items{margin:0;padding-left:0;list-style:none}
+.item{margin:5px 0}
+.item label{display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+.item input{margin:3px 0 0;flex:0 0 auto;accent-color:var(--accent);width:15px;height:15px}
+.item .txt{font-size:13px;line-height:1.55}
+.item.checked .txt{color:var(--muted);text-decoration:line-through}
+.dfoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:20px}
+.empty{padding:14px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface);border:1px dashed var(--line2);border-radius:10px}
+@media(max-width:430px){
+  .grid{gap:4px}
+  .cell{padding:6px 4px;min-height:68px}
+  .cell .d{font-size:12.5px}
+  .cell .wd{font-size:9.5px}
+  .cell .ls{font-size:9.5px}
+  .cell .badge{font-size:8px;padding:0 3px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hdr">
+    <h1>林克提分计划</h1>
+    <p class="sub">2026.12.7 – 2027.1.16 · 家长侧边对照 · 点日期格看当天任务</p>
+  </header>
+
+  <section class="redlines">
+    <div class="slabel">每日 4 条红线</div>
+    <ol><li>电子产品边界：手机、电话手表不上书桌、不进卧室（固定位置与时间，不当成绩奖励）；数学作业严禁手机搜题，不会的圈出来写下已知/未知，隔天问老师。</li><li>睡眠与收纳：最迟 22:00–22:30 上床；周末作息与上学日一致，不散架；作业写完立刻装进文件袋，第二天早读放桌角。</li><li>四项通用止血动作：- 所有题遇“不正确/不属于/不当”先动笔圈“不”；；- 数学草稿一列一列往下写；；- 作业讲评后先自己订正，再用红笔对答案；；- 字迹写清楚（看不清一律按错题记）。</li><li>正向反馈：夸具体过程（如“去分母没漏乘常数项”“预习把不懂的步骤圈出来了”），不横向对比；达成过关标准按《琦琦小金库》兑现；林克读英语课文时不打断、不挑错。</li></ol>
+  </section>
+
+  <details class="ref">
+    <summary>七科核心地图 · 周固定节拍（点开看）</summary>
+    <div class="refbody">
+      <h3>七科核心地图</h3>
+      <ul><li><b>语文（统编）</b><br><span class="muted">新课：</span>4–6 单元：重点文言 16《诫子书》P91、20《狼》P125、24《穿井得一人》《杞人忧天》P146；期末课外古诗四首 P155（《秋词》《夜雨寄北》《十一月四日风雨大作》《潼关》）；整本书 《西游记》P154（上册）<br><span class="muted">补旧：</span>《论语》十二章 P62 补错句；《语文阅读答题公式》赏析/主旨格式<br><span class="muted">目标：</span>默写错 ≤3 字；总分冲 100+/150</li><li><b>数学（人教）</b><br><span class="muted">新课：</span>第 5 章 一元一次方程 P115（5.1 等式性质 P116、5.2 移项/去括号/去分母 P125、5.3 实际问题 P138）；第 6 章 几何图形初步 P154（6.1 展开图 P155、6.2 线段中点计算 P167、6.3 角平分线与余补角 P175）<br><span class="muted">补旧：</span>第 1–4 章有理数符号/通分、绝对值双解、去括号；期中 22/23/25 题；三色错题本<br><span class="muted">目标：</span>稳拿基础与中档，冲 105–115/150</li><li><b>英语（人教）</b><br><span class="muted">新课：</span>Unit 5 Fun Clubs P51（情态动词 `can`）；Unit 6 A Day in the Life P59（时间表达、`what time/when`、三单）；Unit 7 Happy Birthday! P67（序数词、日期、`Wh-` 疑问句复习）；词汇表 P106–112<br><span class="muted">补旧：</span>补全句子、看图写句、连词成句、七选五；回炉 U1–U4 错词<br><span class="muted">目标：</span>写句不再空题，冲 95–105/150</li><li><b>道法（统编）</b><br><span class="muted">新课：</span>第三单元 P59：8 生命可贵 P60（12/7 小测）、9 守护生命安全 P67、10 保持身心健康 P74；第四单元 P83：11 确立人生目标 P84、12 端正人生态度 P90、13 实现人生价值 P95<br><span class="muted">补旧：</span>拿满 50 分过程分；材料题套观点＋材料＋规范（判断说理三步/体现类）<br><span class="muted">目标：</span>材料题翻倍，冲 75+/100</li><li><b>历史（统编）</b><br><span class="muted">新课：</span>第 13–15 课 P73–89（东汉兴衰、丝绸之路与西域都护府、秦汉科技文化）；第四单元 第 16–20 课 P92–118（三国鼎立、西晋内迁、江南开发 P102、孝文帝改革 P107、魏晋科技文化）<br><span class="muted">补旧：</span>材料题划层次、分点写、结合材料、“根本原因”优先想经济<br><span class="muted">目标：</span>稳住优势，冲 75+/100</li><li><b>地理（湘教）</b><br><span class="muted">新课：</span>3.3 海陆变迁/板块运动 P53；第 4 章 居民与文化 P61（人口/聚落/语言宗教）；第 5 章 世界的气候 P81（天气符号、气温降水分布、影响因素、主要气候类型）；第 6 章 发展差异 P115<br><span class="muted">补旧：</span>第 2 章 经纬网与地球运动 P18–35（地球仪实操）＋ 《地理填充图册》<br><span class="muted">目标：</span>先保 C 档（≥55），冲 68–75</li><li><b>生物（人教）</b><br><span class="muted">新课：</span>2.2 脊椎动物 P79（鱼、两栖爬行、鸟和哺乳动物）；第 3 章 微生物 P98（菌落培养、细菌无成形细胞核/芽孢 P103、真菌有细胞核 P109、病毒无细胞结构 P114）；第 4 章 生物分类 P122（从种到界 P127）<br><span class="muted">补旧：</span>课堂补充笔记＋三层错题本（题/知识点/错因）＋专有名词课本原词<br><span class="muted">目标：</span>从 C 档（60）上探 B 档（≥69）</li></ul>
+      <h3>周固定节拍（作业＋提分＋预习）</h3>
+      <ul><li><b>周一</b>（英、语、道法、数）<br><span class="muted">作业：</span>完赛英/语/数/道法课内作业与订正；问道法小测<br><span class="muted">提分：</span>数学计算/方程＋英语新词朗读＋语文文言<br><span class="muted">预习：</span>预习周二：数学新节＋地理新节插图/标题</li><li><b>周二</b>（数、英、语、地理、历史、道法）<br><span class="muted">作业：</span>完赛当天课内作业；必翻地理红笔订正＋看历史笔记<br><span class="muted">提分：</span>数学＋英语＋地理读图＋历史口述<br><span class="muted">预习：</span>预习周三：数学新节＋生物课本黑体字/插图</li><li><b>周三</b>（生物、语、数、英）<br><span class="muted">作业：</span>完赛当天课内作业；必翻生物补充笔记与红笔订正<br><span class="muted">提分：</span>数学＋英语写句＋生物原词＋语文<br><span class="muted">预习：</span>预习周四：数学新节＋地理/生物新节</li><li><b>周四</b>（数、英、地理、生物、语）<br><span class="muted">作业：</span>完赛当天课内作业；必翻地生红笔订正；周五数学讲评前先自订正<br><span class="muted">提分：</span>数学＋英语写句/七选五＋地生巩固<br><span class="muted">预习：</span>预习周五：英语新课＋道法/历史新课（数学改自订正）</li><li><b>周五</b>（道法、语、英、数、历史）<br><span class="muted">作业：</span>完赛周末书面作业前半＋查数学讲评错题＋翻道法《学习指导》<br><span class="muted">提分：</span>数学三色错题＋英语错词＋语文/历史<br><span class="muted">预习：</span>周五不排次日预习，改为整理本周试卷与错题归档</li><li><b>周六</b>（弹性补漏＋大块攻坚）<br><span class="muted">作业：</span>完成剩余周末校内作业＋清本周欠账<br><span class="muted">提分：</span>数学限时/大题＋《地理填充图册》＆地球仪＋生物三层错题<br><span class="muted">预习：</span>无</li><li><b>周日</b>（小测准备＋名著＋周一预习）<br><span class="muted">作业：</span>核对周末校内作业全部装袋<br><span class="muted">提分：</span>抽测道法下周一核心考点填空＋语文《西游记》＋英语短文<br><span class="muted">预习：</span>预习周一：数学新节＋英语/语文新课</li></ul>
+    </div>
+  </details>
+
+  <div id="weeks"></div>
+  <footer class="foot">林克提分计划 · <span id="daycount"></span> 天</footer>
+</div>
+
+<script>
+const DATA = {"redLines": [{"title": "电子产品边界", "items": ["手机、电话手表不上书桌、不进卧室（固定位置与时间，不当成绩奖励）；数学作业严禁手机搜题，不会的圈出来写下已知/未知，隔天问老师。"]}, {"title": "睡眠与收纳", "items": ["最迟 22:00–22:30 上床；周末作息与上学日一致，不散架；作业写完立刻装进文件袋，第二天早读放桌角。"]}, {"title": "四项通用止血动作", "items": ["- 所有题遇“不正确/不属于/不当”先动笔圈“不”；", "- 数学草稿一列一列往下写；", "- 作业讲评后先自己订正，再用红笔对答案；", "- 字迹写清楚（看不清一律按错题记）。"]}, {"title": "正向反馈", "items": ["夸具体过程（如“去分母没漏乘常数项”“预习把不懂的步骤圈出来了”），不横向对比；达成过关标准按《琦琦小金库》兑现；林克读英语课文时不打断、不挑错。"]}], "subjects": [{"subj": "语文（统编）", "new": "4–6 单元：重点文言 16《诫子书》P91、20《狼》P125、24《穿井得一人》《杞人忧天》P146；期末课外古诗四首 P155（《秋词》《夜雨寄北》《十一月四日风雨大作》《潼关》）；整本书 《西游记》P154（上册）", "old": "《论语》十二章 P62 补错句；《语文阅读答题公式》赏析/主旨格式", "goal": "默写错 ≤3 字；总分冲 100+/150"}, {"subj": "数学（人教）", "new": "第 5 章 一元一次方程 P115（5.1 等式性质 P116、5.2 移项/去括号/去分母 P125、5.3 实际问题 P138）；第 6 章 几何图形初步 P154（6.1 展开图 P155、6.2 线段中点计算 P167、6.3 角平分线与余补角 P175）", "old": "第 1–4 章有理数符号/通分、绝对值双解、去括号；期中 22/23/25 题；三色错题本", "goal": "稳拿基础与中档，冲 105–115/150"}, {"subj": "英语（人教）", "new": "Unit 5 Fun Clubs P51（情态动词 `can`）；Unit 6 A Day in the Life P59（时间表达、`what time/when`、三单）；Unit 7 Happy Birthday! P67（序数词、日期、`Wh-` 疑问句复习）；词汇表 P106–112", "old": "补全句子、看图写句、连词成句、七选五；回炉 U1–U4 错词", "goal": "写句不再空题，冲 95–105/150"}, {"subj": "道法（统编）", "new": "第三单元 P59：8 生命可贵 P60（12/7 小测）、9 守护生命安全 P67、10 保持身心健康 P74；第四单元 P83：11 确立人生目标 P84、12 端正人生态度 P90、13 实现人生价值 P95", "old": "拿满 50 分过程分；材料题套观点＋材料＋规范（判断说理三步/体现类）", "goal": "材料题翻倍，冲 75+/100"}, {"subj": "历史（统编）", "new": "第 13–15 课 P73–89（东汉兴衰、丝绸之路与西域都护府、秦汉科技文化）；第四单元 第 16–20 课 P92–118（三国鼎立、西晋内迁、江南开发 P102、孝文帝改革 P107、魏晋科技文化）", "old": "材料题划层次、分点写、结合材料、“根本原因”优先想经济", "goal": "稳住优势，冲 75+/100"}, {"subj": "地理（湘教）", "new": "3.3 海陆变迁/板块运动 P53；第 4 章 居民与文化 P61（人口/聚落/语言宗教）；第 5 章 世界的气候 P81（天气符号、气温降水分布、影响因素、主要气候类型）；第 6 章 发展差异 P115", "old": "第 2 章 经纬网与地球运动 P18–35（地球仪实操）＋ 《地理填充图册》", "goal": "先保 C 档（≥55），冲 68–75"}, {"subj": "生物（人教）", "new": "2.2 脊椎动物 P79（鱼、两栖爬行、鸟和哺乳动物）；第 3 章 微生物 P98（菌落培养、细菌无成形细胞核/芽孢 P103、真菌有细胞核 P109、病毒无细胞结构 P114）；第 4 章 生物分类 P122（从种到界 P127）", "old": "课堂补充笔记＋三层错题本（题/知识点/错因）＋专有名词课本原词", "goal": "从 C 档（60）上探 B 档（≥69）"}], "weeklyRhythm": [{"weekday": "周一", "classes": "英、语、道法、数", "homework": "完赛英/语/数/道法课内作业与订正；问道法小测", "main": "数学计算/方程＋英语新词朗读＋语文文言", "preview": "预习周二：数学新节＋地理新节插图/标题"}, {"weekday": "周二", "classes": "数、英、语、地理、历史、道法", "homework": "完赛当天课内作业；必翻地理红笔订正＋看历史笔记", "main": "数学＋英语＋地理读图＋历史口述", "preview": "预习周三：数学新节＋生物课本黑体字/插图"}, {"weekday": "周三", "classes": "生物、语、数、英", "homework": "完赛当天课内作业；必翻生物补充笔记与红笔订正", "main": "数学＋英语写句＋生物原词＋语文", "preview": "预习周四：数学新节＋地理/生物新节"}, {"weekday": "周四", "classes": "数、英、地理、生物、语", "homework": "完赛当天课内作业；必翻地生红笔订正；周五数学讲评前先自订正", "main": "数学＋英语写句/七选五＋地生巩固", "preview": "预习周五：英语新课＋道法/历史新课（数学改自订正）"}, {"weekday": "周五", "classes": "道法、语、英、数、历史", "homework": "完赛周末书面作业前半＋查数学讲评错题＋翻道法《学习指导》", "main": "数学三色错题＋英语错词＋语文/历史", "preview": "周五不排次日预习，改为整理本周试卷与错题归档"}, {"weekday": "周六", "classes": "弹性补漏＋大块攻坚", "homework": "完成剩余周末校内作业＋清本周欠账", "main": "数学限时/大题＋《地理填充图册》＆地球仪＋生物三层错题", "preview": "无"}, {"weekday": "周日", "classes": "小测准备＋名著＋周一预习", "homework": "核对周末校内作业全部装袋", "main": "抽测道法下周一核心考点填空＋语文《西游记》＋英语短文", "preview": "预习周一：数学新节＋英语/语文新课"}], "days": [{"dateKey": "2026-12-06", "md": "12/6", "weekday": "周日", "week": "启动前夜", "lesson": "小测准备＋名著＋周一预习", "watch": ["确认周末校内作业全部写完并订正；", "道法吴老师交代 12/7（周一）第 3 节小测第 8 课《生命可贵》（P60–66），今晚对着《学习指导》第 8 课「核心考点」填空逐条抽问；", "盯林克花 10 分钟预习明天周一的数学和英语新课；检查书包（英/语/道法/数课本＋学习手册＋文件袋＋红笔）。"], "headline": "📅 12月6日（周日）今晚任务", "footer": "⏰ 装好书包，22:15 前上床，手机手表放房外", "segments": [{"title": "一、课内作业核对", "items": ["检查周末各科校内作业和红笔订正是否全部完成，装进文件袋"]}, {"title": "二、明早小测与提分", "items": ["道法：背熟《学习指导》第8课《生命可贵》（P60-66）核心考点填空，找大人抽测（明天周一第3节小测）", "英语：用「人教点读」跟读 Unit 5（P51-56）5分钟，复默上周错词10个"]}, {"title": "三、明日周一预习", "items": ["数学：翻明天要讲的 5.1《方程》（P116-124）看定义和例题，不懂的步骤画个圈", "英语：看明天要讲的课文和单词表（P109），圈出不会读的词"]}]}, {"dateKey": "2026-12-07", "md": "12/7", "weekday": "周一", "week": "第1周", "lesson": "英、语、道法、数", "watch": ["先看林克把今天英/语/数/道法课内作业排顺序、单科清桌面、不碰手机搜题", "问道法第 8 课小测情况", "盯数学草稿分列写", "确认明早周二数学 5.2 与地理 3.3 预习圈画痕迹"], "headline": "📅 12月7日（周一）今日清单", "footer": "⏰ 作业装进文件袋，22:15 前睡觉", "segments": [{"title": "一、课内作业（先复习当天笔记2分钟再写）", "items": ["列出今天英、语、数、道法全部校内作业并排好顺序，桌上只放当前科资料", "写完各科校内作业＋红笔订正（反向题圈“不”，数学草稿一列列写，不会的圈出写已知/未知明天问老师）"]}, {"title": "二、提分专项", "items": ["数学：巩固 5.1 等式性质（P116-124），做 3 道有理数加减混合＋2 道等式变形（不漏负号）", "英语：跟读 Unit 5（P51-54）5分钟；默写 Unit 5 单词 1-20（P109），错词抄 3 遍", "语文：《诫子书》（P91）前半段读背 3 遍，看课下注释（静、淡泊、宁静、致远）"]}, {"title": "三、明日周二预习", "items": ["数学：翻 5.2《合并同类项与移项》（P125-128），试做 1 道例题，圈出不懂的一步", "地理：翻 3.3《海陆变迁》（P53-57），看六大板块分布图，圈出板块名称"]}]}, {"dateKey": "2026-12-08", "md": "12/8", "weekday": "周二", "week": "第1周", "lesson": "数、英、语、地理、历史、道法", "watch": ["查今天课内作业", "今晚必翻地理课本与学习手册，有老师画圈立刻红笔订正", "抽听历史第 13 课（P73）", "查明天周三数学与生物预习圈画"], "headline": "📅 12月8日（周二）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业（先复习当天笔记再写）", "items": ["完成今天数、英、语、史、道法校内作业与红笔订正，草稿一列列写", "地理必查：翻开地理学习手册，把老师画圈的地方全部红笔订正完"]}, {"title": "二、提分专项", "items": ["地理：对着课本 P53-57 指认六大板块，讲 1 道地理错题给大人听", "数学：练 5.2 移项解方程（P125-128，移项变号）3 题＋通分计算 2 题", "英语：默写 Unit 5 单词 21-40（P109-110）＋昨日错词复默；跟读 5 分钟", "历史：合上书讲第 13 课《东汉的兴衰》（P73：光武中兴、外戚宦官专权、黄巾起义）"]}, {"title": "三、明日周三预习", "items": ["数学：翻 5.2《去括号解方程》（P129-130），看括号前是负号怎么变号", "生物：翻 2.2《脊椎动物》（P79-89），划出鱼、两栖、爬行动物的主要特征"]}]}, {"dateKey": "2026-12-09", "md": "12/9", "weekday": "周三", "week": "第1周", "lesson": "生物、语、数、英", "watch": ["查今天课内作业", "今晚必翻生物《学习手册》看补充笔记与红笔订正", "核对《诫子书》前半段默写（错字抄 5 遍）", "查明天周四预习"], "headline": "📅 12月9日（周三）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业", "items": ["完成今天生物、语、数、英校内作业与红笔订正，反向题先圈“不”", "生物必查：核对今天生物 P79-89 补充笔记和红笔订正"]}, {"title": "二、提分专项", "items": ["生物：默写 5 个易错专有名词（鳃、角质鳞片、肺、皮肤辅助呼吸等）", "数学：做 4 道 5.2 去括号解方程/整式题（P129-130，括号前是“−”每项变号）", "英语：仿期中题做 2 道补全句子＋用 can/can't 造 3 句（注意大写、问号、动词原形）", "语文：默写《诫子书》（P91）前半段（错字抄 5 遍），再读背下半段 3 遍"]}, {"title": "三、明日周四预习", "items": ["数学：翻 5.2《去分母解方程》（P131-133），看例题怎样找最小公倍数", "生物：翻 2.2《鸟和哺乳动物》（P90-97），圈出双重呼吸、胎生哺乳、牙齿分化"]}]}, {"dateKey": "2026-12-10", "md": "12/10", "weekday": "周四", "week": "第1周", "lesson": "数、英、地理、生物、语", "watch": ["查课内作业", "今晚翻地理＋生物红笔订正", "核对《诫子书》后半段默写", "盯数学在周五讲评课前把本周会做的错题先自己订正"], "headline": "📅 12月10日（周四）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业与自订正", "items": ["完成今天数、英、语校内作业；地理、生物学习手册有错立刻红笔订正", "数学自订正：把本周发回的数学作业里“本来会、但算错”的题先自己订正完（为明天周五讲评课做准备）"]}, {"title": "二、提分专项", "items": ["数学：做 3 道 5.2 去分母解方程（P131-133，别漏乘常数项！）＋2 道绝对值双解题", "英语：2 道看图写句＋重做 12/01 小测 Unit 5 后 3 题汉译英（补拍题面后）＋跟读 5 分钟", "语文：默写《诫子书》后半段，错字抄 5 遍"]}, {"title": "三、明日周五预习", "items": ["英语：预习明天 Unit 5 剩余阅读/写作页（P56-57），圈出生词", "历史：翻第 14 课《丝绸之路》（P78），看张骞通西域路线图和西域都护府"]}]}, {"dateKey": "2026-12-11", "md": "12/11", "weekday": "周五", "week": "第1周", "lesson": "道法、语、英、数、历史", "watch": ["查课内作业（先写完周末书面作业前半）", "翻道法《学习指导》看等级与盖章", "验收《诫子书》全文默写（错 ≤3 字过关，达标记小金库）", "查数学周五讲评课错题"], "headline": "📅 12月11日（周五）今日清单", "footer": "⏰ 22:30 前睡觉，周末作息不散", "segments": [{"title": "一、课内作业与试卷整理", "items": ["先完成今天布置的周末书面作业至少一半，把本周各科试卷按科装进文件袋"]}, {"title": "二、提分专项", "items": ["语文：《诫子书》（P91）全文默写＋4 个重点字词翻译（错 3 字以内过关！）", "数学：把周五讲评课的错题标上红/橙/黄三色，自己重做 3 道橙色/黄色题", "英语：本周 Unit 5 错词全部重写＋3 道连词成句", "历史：合上书讲第 14 课《丝绸之路》（P78：张骞、路线、西域都护府前60年）"]}]}, {"dateKey": "2026-12-12", "md": "12/12", "weekday": "周六", "week": "第1周", "lesson": "弹性补漏＋大块攻坚", "watch": ["先盯着把剩余周末校内作业写完，再清周一～周五欠账", "陪做《地理填充图册》第 3 章＋转地球仪练 5 个经纬度点", "集中带过数学期中第 22、23、25 题"], "headline": "📅 12月12日（周六）今日清单", "segments": [{"title": "一、校内作业与补漏", "items": ["写完剩余所有周末校内作业＋清掉周一到周五没写完的小任务"]}, {"title": "二、周末攻坚", "items": ["数学：集中重做期中卷第 22、23、25 题（草稿分列，先自己写步骤，卡壳处圈出来再看解析）", "地理：完成《地理填充图册》第 3 章对应页＋转地球仪练 5 个点的东西半球和高中低纬", "英语：Unit 5 核心词总复默 20 个（对 16 个以上过关）"]}], "footer": ""}, {"dateKey": "2026-12-13", "md": "12/13", "weekday": "周日", "week": "第1周", "lesson": "小测准备＋名著＋周一预习", "watch": ["核对周末校内作业全装袋", "抽测道法第 9 课《守护生命安全》（P67–73）核心考点填空迎周一小测", "复默期末课外古诗四首（P155）", "查周一预习"], "headline": "📅 12月13日（周日）今日清单", "footer": "⏰ 按周一课表装好书包和作业袋，22:15 前睡觉", "segments": [{"title": "一、提分与小测准备", "items": ["道法：背熟《学习指导》第 9 课《守护生命安全》（P67-73）核心考点填空，找大人抽测", "语文：复默期末课外古诗四首（P155），错字清零；读《西游记》上册至老师指定回目", "英语：用 Unit 5 句型写 5 句“我想加入某个社团”的小短文（句首大写、标点齐全）"]}, {"title": "二、明日周一预习", "items": ["数学：翻 5.3《实际问题与一元一次方程》（P138-140），看配套问题和工程问题例题", "英语：翻 Unit 6《A Day in the Life》（P59-61），听音频跟读生词表（P110）"]}]}, {"dateKey": "2026-12-14", "md": "12/14", "weekday": "周一", "week": "第2周", "lesson": "英、语、道法、数", "watch": ["查今日英/语/数/道法课内作业", "问道法第 9 课小测情况", "语文《论语》十二章（P62）摸底默写 1 次，圈出错句", "查周二数学与地理预习"], "headline": "📅 12月14日（周一）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业（先复习当天笔记2分钟再写）", "items": ["完成英、语、数、道法全部校内作业与红笔订正（反向题圈“不”，草稿分列）"]}, {"title": "二、提分专项", "items": ["数学：巩固 5.3 配套/工程问题（P138-140），做 2 道解方程（去分母+去括号）＋1 道应用题", "英语：跟读 Unit 6（P59-62）5分钟；默写 Unit 6 单词 1-20（P110）＋回炉 U1 错词 10 个", "语文：《论语》十二章（P62）摸底默写 1 次，红笔圈出错句（后面只补圈出来的）"]}, {"title": "三、明日周二预习", "items": ["数学：翻 5.3《销售盈亏》（P141），划出进价、标价、售价、利润公式", "地理：翻第 4 章 4.1《世界的人口》（P62-67），看世界人口分布图（四密四疏）"]}]}, {"dateKey": "2026-12-15", "md": "12/15", "weekday": "周二", "week": "第2周", "lesson": "数、英、语、地理、历史、道法", "watch": ["查今日课内作业", "今晚必翻地理学习手册红笔订正", "抽听历史第 15 课（P84）", "查周三数学与生物第 3 章预习"], "headline": "📅 12月15日（周二）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业", "items": ["完成数、英、语、史、道法校内作业与订正；地理学习手册有圈处立刻红笔订正"]}, {"title": "二、提分专项", "items": ["地理：记住世界人口“四密四疏”（P64-65）和乡村/城镇聚落差异（P68）", "数学：做 3 道解方程计算＋1 道 5.3 销售盈亏基础题（P141）", "英语：默写 Unit 6 单词 21-40（P110-111）＋时间表达（half past / a quarter to）5 题＋跟读 5 分钟", "历史：合上书讲第 15 课（P84：蔡伦造纸、张仲景、华佗、《史记》纪传体通史）"]}, {"title": "三、明日周三预习", "items": ["数学：翻 5.3《球赛积分/方案选择》（P142-144），看例题表格怎么列式", "生物：翻第 3 章 3.1–3.2《微生物分布与细菌》（P98-108），圈出菌落、原核生物、芽孢"]}]}, {"dateKey": "2026-12-16", "md": "12/16", "weekday": "周三", "week": "第2周", "lesson": "生物、语、数、英", "watch": ["查课内作业", "今晚必翻生物《学习手册》看 3.1–3.2 补充笔记与订正", "查周四预习"], "headline": "📅 12月16日（周三）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业", "items": ["完成生物、语、数、英校内作业与红笔订正；核对生物 P98-108 补充笔记和订正"]}, {"title": "二、提分专项", "items": ["生物：背熟并默写细菌核心原词（无成形细胞核/原核生物/分裂生殖/芽孢）", "数学：整理第 5 章错题（标红/橙/黄三色），重做 3 道去分母/移项易错题", "英语：练 3 道 what time / when 连词成句＋3 道一般现在时三单补全句子", "语文：精读第 20 课《狼》（P125），背记课下注释（缀行、并驱如故、顾、苫蔽、弛担、黠）"]}, {"title": "三、明日周四预习", "items": ["地理：翻 4.3《丰富多彩的世界文化》（P74-78），看六大语言和三大宗教建筑图", "生物：翻 3.3《真菌》（P109-113），对比真菌和细菌有没有成形细胞核"]}]}, {"dateKey": "2026-12-17", "md": "12/17", "weekday": "周四", "week": "第2周", "lesson": "数、英、地理、生物、语", "watch": ["查课内作业", "今晚翻地理＋生物红笔订正", "盯数学在周五讲评前先自己订正", "查语文《论语》错句复默"], "headline": "📅 12月17日（周四）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业与自订正", "items": ["完成今天数、英、语校内作业；地理、生物学习手册有错立刻红笔订正", "数学自订正：本周发回的数学错题先自己订正完（明天讲评课重点听知识点漏洞）"]}, {"title": "二、提分专项", "items": ["地生：对比口述“细菌（无细胞核）vs 真菌（有细胞核）”和三大宗教建筑（P76）", "数学：做 2 道 5.3 方程应用题（P142-144，先写“设…，等量关系为…”）", "英语：2 道 Unit 6 看图写句＋回炉 U2 错词 10 个＋跟读课文 5 分钟", "语文：只重默周一《论语》写错的句子，错字抄 5 遍"]}, {"title": "三、明日周五预习", "items": ["英语：预习明天 Unit 6 写作/语法总结页（P64-65）", "历史：翻第 16 课《三国鼎立》（P92-97），看官渡之战、赤壁之战地图"]}]}, {"dateKey": "2026-12-18", "md": "12/18", "weekday": "周五", "week": "第2周", "lesson": "道法、语、英、数、历史", "watch": ["先做完周末校内作业前半", "翻道法《学习指导》等级与盖章", "查数学周五讲评课错题", "抽听历史第 16 课（P92）"], "headline": "📅 12月18日（周五）今日清单", "footer": "⏰ 22:30 前睡觉", "segments": [{"title": "一、课内作业与试卷整理", "items": ["完成周末书面校内作业至少一半，把本周试卷按科装进文件袋"]}, {"title": "二、提分专项", "items": ["数学：复盘周五讲评课错题，更新红/橙/黄标记，重做 3 道橙色题", "英语：本周 Unit 6 错词重写＋仿写 3 个描述日常作息的句子", "语文：默写第 20 课《狼》（P125）重点句子翻译 4 句＋中心主旨", "历史：合上书讲第 16 课《三国鼎立》（P92：官渡之战、赤壁之战以少胜多原因、魏蜀吴）"]}]}, {"dateKey": "2026-12-19", "md": "12/19", "weekday": "周六", "week": "第2周", "lesson": "弹性补漏＋大块攻坚", "watch": ["先清剩余周末校内作业和本周欠账", "陪做《地理填充图册》第 4 章", "验收数学 15 分钟限时 5 题"], "headline": "📅 12月19日（周六）今日清单", "segments": [{"title": "一、校内作业与补漏", "items": ["写完剩余周末校内作业＋清掉本周未完成项"]}, {"title": "二、周末攻坚", "items": ["数学：限时 15 分钟做 5 道解一元一次方程（含去分母、去括号，草稿分列）", "地理：完成《地理填充图册》第 4 章对应页＋复习第 2 章地球自转/公转（P31-35）", "生物：整理本周 3 道微生物错题（按“题目＋知识点＋错因”三层写）"]}], "footer": ""}, {"dateKey": "2026-12-20", "md": "12/20", "weekday": "周日", "week": "第2周", "lesson": "小测准备＋名著＋周一预习", "watch": ["核对周末校内作业全装袋", "抽测道法第 10 课《保持身心健康》（P74–80）核心考点填空", "验收《论语》错句清零和《西游记》进度", "查周一预习"], "headline": "📅 12月20日（周日）今日清单", "footer": "⏰ 按周一课表装好书包和作业袋，22:15 前睡觉", "segments": [{"title": "一、提分与小测准备", "items": ["道法：背熟《学习指导》第 10 课《保持身心健康》（P74-80）核心考点填空，找大人抽测", "语文：《论语》易错句总过关＋读《西游记》上册本周指定章节", "英语：Unit 6 总默写 20 词（对 16 个过关）＋写 5 句话介绍你的一天（My School Day）"]}, {"title": "二、明日周一预习", "items": ["数学：翻第 6 章 6.1《几何图形》（P155-164），看正方体展开图“找对面”", "英语：翻 Unit 7《Happy Birthday!》（P67-69），看序数词和单词表（P111）"]}]}, {"dateKey": "2026-12-21", "md": "12/21", "weekday": "周一", "week": "第3周", "lesson": "英、语、道法、数", "watch": ["查今日英/语/数/道法课内作业", "问道法第 10 课小测情况", "英语盯 Unit 7 序数词拼写", "查周二数学 6.2 与地理第 5 章预习"], "headline": "📅 12月21日（周一）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业（先复习当天笔记2分钟再写）", "items": ["完成英、语、数、道法全部校内作业与红笔订正（反向题圈“不”，草稿分列）"]}, {"title": "二、提分专项", "items": ["数学：巩固 6.1 展开图（P155-164）＋重做 2 道方程应用题", "英语：跟读 Unit 7（P67-70）5分钟；默写 Unit 7 单词 1-20（P111）＋序数词 1st-12th（盯 fifth/eighth/ninth/twelfth）", "语文：读第 24 课《穿井得一人》《杞人忧天》（P147-149），划出课下注释"]}, {"title": "三、明日周二预习", "items": ["数学：翻 6.2《直线、射线、线段》（P167-174），看“线段中点”例题", "地理：翻第 5 章 5.1–5.2《天气与气温降水》（P82-93），认一认 P83 天气符号"]}]}, {"dateKey": "2026-12-22", "md": "12/22", "weekday": "周二", "week": "第3周", "lesson": "数、英、语、地理、历史、道法", "watch": ["查今日课内作业", "地理进入期末最重章节（第 5 章世界的气候 P81–113），今晚必翻红笔订正，让林克口述气温降水规律", "抽听历史第 18 课江南开发（P102）"], "headline": "📅 12月22日（周二）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业", "items": ["完成数、英、语、史、道法校内作业与订正；地理学习手册有圈处立刻红笔订正"]}, {"title": "二、提分专项", "items": ["地理：熟记 P83 常用天气符号，用红笔标出世界气温和降水分布规律（P86-93）", "数学：练 3 道 6.2 线段中点与和差计算（P167-174，先画草图！）", "英语：默写 Unit 7 单词 21-40（P111-112）＋回炉 U3 错词 10 个＋跟读 5 分钟", "历史：合上书讲第 18 课《江南地区开发》（P104：原因 3 点＋农业手工业表现）"]}, {"title": "三、明日周三预习", "items": ["生物：翻 3.4《病毒》（P114-119），划出病毒结构（无细胞结构、蛋白质外壳+遗传物质）", "数学：复习 6.2 线段无图分类讨论的 2 种画法（点在线段上 vs 延长线上）"]}]}, {"dateKey": "2026-12-23", "md": "12/23", "weekday": "周三", "week": "第3周", "lesson": "生物、语、数、英", "watch": ["查课内作业", "今晚必翻生物《学习手册》看 3.4 病毒补充笔记与订正", "英语盯七选五（先圈小标题和关键词）"], "headline": "📅 12月23日（周三）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业", "items": ["完成生物、语、数、英校内作业与红笔订正；核对生物 P114-119 补充笔记和订正"]}, {"title": "二、提分专项", "items": ["生物：默写病毒核心原词（无细胞结构/蛋白质外壳+遗传物质/寄生/自我复制）", "数学：做 3 道线段中点计算题（注意无图题有没有两种画法，别漏解！）", "英语：练 1 篇七选五（先圈小标题和空前后关键词，5 题至少对 3 题）＋2 道 Wh- 补全句子", "语文：背记《穿井得一人》《杞人忧天》（P147-149）重点词解和寓意"]}, {"title": "三、明日周四预习", "items": ["数学：翻 6.3《角》（P175-182），看度分秒 60 进制和角平分线定义", "地生：翻地理 5.3《影响气候的因素》（P94）＋生物 4.2《从种到界》（P127）"]}]}, {"dateKey": "2026-12-24", "md": "12/24", "weekday": "周四", "week": "第3周", "lesson": "数、英、地理、生物、语", "watch": ["查课内作业", "今晚翻地理＋生物红笔订正", "盯数学在周五讲评前先自己订正", "核对生物“界门纲目科属种”关系"], "headline": "📅 12月24日（周四）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业与自订正", "items": ["完成今天数、英、语校内作业；地理、生物学习手册有错立刻红笔订正", "数学自订正：本周发回的数学错题先自己订正完（为明天周五讲评课做准备）"]}, {"title": "二、提分专项", "items": ["地生：地理口述影响气候 3 大自然因素（P94）；生物背熟“界门纲目科属种”关系（P127）", "数学：做 3 道 6.3 度分秒换算（60进制）和角平分线计算（P175-182）", "英语：2 道 Unit 7 看图写句（日期/价格/生日）＋跟读课文 5 分钟"]}, {"title": "三、明日周五预习", "items": ["历史：翻第 19 课《北魏孝文帝改革》（P107-112），划出迁都洛阳和汉化措施", "英语：预习明天 Unit 7 阅读/写作页（P72-73）"]}]}, {"dateKey": "2026-12-25", "md": "12/25", "weekday": "周五", "week": "第3周", "lesson": "道法、语、英、数、历史", "watch": ["先写完周末校内作业前半", "翻道法《学习指导》等级与盖章", "查数学周五讲评课错题", "抽听历史第 19 课（P107）"], "headline": "📅 12月25日（周五）今日清单", "footer": "⏰ 22:30 前睡觉", "segments": [{"title": "一、课内作业与试卷整理", "items": ["完成周末书面校内作业至少一半，把本周各科试卷装进文件袋"]}, {"title": "二、提分专项", "items": ["数学：复盘周五讲评课错题，更新三色标记，重做 3 道线段/角度橙色题", "英语：本周 Unit 7 错词重写＋序数词 1st-31st 易错词复默＋3 道连词成句", "历史：合上书讲第 19 课《北魏孝文帝改革》（P109：迁都洛阳、汉化 4 措施、促进民族交融）"]}]}, {"dateKey": "2026-12-26", "md": "12/26", "weekday": "周六", "week": "第3周", "lesson": "弹性补漏＋大块攻坚", "watch": ["先清剩余周末校内作业与本周欠账", "陪做《地理填充图册》第 5 章前半（5.1–5.3）", "抽查生物三层错题"], "headline": "📅 12月26日（周六）今日清单", "segments": [{"title": "一、校内作业与补漏", "items": ["写完剩余周末校内作业＋清掉本周未完成项"]}, {"title": "二、周末攻坚", "items": ["地理：完成《地理填充图册》5.1–5.3 对应页＋看懂气温曲线和降水量柱状图（P86-93）", "数学：限时 15 分钟做 5 道几何计算（线段中点＋角平分线，每步写清“因为…所以…”）", "生物：整理 3 道病毒/分类错题（题＋知识点＋错因），默写 10 个课本原词"]}], "footer": ""}, {"dateKey": "2026-12-27", "md": "12/27", "weekday": "周日", "week": "第3周", "lesson": "小测准备＋名著＋周一预习", "watch": ["核对周末校内作业全装袋", "抽测道法第 11 课《确立人生目标》（P84–89）核心考点填空", "查周一数学 6.3 余补角与英语预习"], "headline": "📅 12月27日（周日）今日清单", "footer": "⏰ 按周一课表装好书包和作业袋，22:15 前睡觉", "segments": [{"title": "一、提分与小测准备", "items": ["道法：背熟《学习指导》第 11 课《确立人生目标》（P84-89）核心考点填空，找大人抽测", "语文：读《西游记》上册本周章节＋复默第 4–6 单元易错生字词和古诗句", "英语：Unit 7 总默写 20 词（对 16 个过关）＋写 5 句话介绍你的生日（My Birthday）"]}, {"title": "二、明日周一预习", "items": ["数学：翻 6.3《余角和补角、方位角》（P182-186），划出“同角/等角的余角补角相等”", "道法：翻《学习指导》书后“判断说理题、体现类”解题步骤页"]}]}, {"dateKey": "2026-12-28", "md": "12/28", "weekday": "周一", "week": "第4周", "lesson": "英、语、道法、数", "watch": ["查今日英/语/数/道法课内作业", "问道法第 11 课小测情况", "道法专盯判断说理三步与体现类“一半知识＋一半材料”", "查周二地理 5.4 预习"], "headline": "📅 12月28日（周一）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业", "items": ["完成英、语、数、道法全部校内作业与红笔订正（反向题圈“不”，草稿分列）"]}, {"title": "二、提分专项", "items": ["数学：巩固 6.3 余角和补角（P182-186），做 4 道余补角/方位角计算", "英语：当天新课/复习词日日清＋回炉 U4 错词 10 个＋跟读课文 5 分钟", "道法：练 1 道判断说理题＋1 道体现类题，对照“观点+材料+规范”自查是否漏步"]}, {"title": "三、明日周二预习", "items": ["地理：翻 5.4《世界主要气候类型》（P101-112），圈出热带雨林、地中海、温带季风 3 种气候图", "历史：翻第 20 课《魏晋科技与文化》（P113-118），划出贾思勰、祖冲之、王羲之"]}]}, {"dateKey": "2026-12-29", "md": "12/29", "weekday": "周二", "week": "第4周", "lesson": "数、英、语、地理、历史、道法", "watch": ["查课内作业", "今晚必翻地理（5.4 世界主要气候类型 P101–112）红笔订正", "历史练 1 道材料题（盯划层次→分点→抄材料关键词）"], "headline": "📅 12月29日（周二）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业", "items": ["完成数、英、语、史、道法校内作业与订正；地理学习手册有圈处立刻红笔订正"]}, {"title": "二、提分专项", "items": ["地理：对着课本 P101-112 记住 6 种常考气候特征（尤其地中海气候“夏干冬雨”）", "历史：练 1 道材料题（江南开发或孝文帝改革，先划层次再分点抄材料）＋口述第 20 课（P113）", "数学：重做错题本里 3 道第 5–6 章橙色题，草稿分列写", "英语：跟读课文 5 分钟＋2 道补全句子"]}, {"title": "三、明日周三预习", "items": ["语文：翻一遍《语文阅读答题公式》，记住赏析题三件套（手法+内容+情感）", "生物：翻生物课本目录（P7-8），用笔勾出自己还模糊的章节"]}]}, {"dateKey": "2026-12-30", "md": "12/30", "weekday": "周三", "week": "第4周", "lesson": "生物、语、数、英", "watch": ["查课内作业", "今晚翻生物红笔订正", "语文对照《语文阅读答题公式》练 1 篇现代文阅读（盯赏析三件套）"], "headline": "📅 12月30日（周三）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业", "items": ["完成生物、语、数、英校内作业与红笔订正；查生物学习手册订正"]}, {"title": "二、提分专项", "items": ["生物：复盘第二单元（植物＋动物＋微生物＋分类）易混概念", "语文：对照《语文阅读答题公式》练 1 篇现代文阅读（赏析必须写全：手法＋内容＋情感）", "数学：做 3 道“方程＋几何”结合基础题（设未知数求线段/角度）", "英语：练 1 篇七选五＋2 道看图写句"]}, {"title": "三、明日周四预习", "items": ["地理：翻第 6 章《世界的发展差异》（P115-126），划出南北对话、南南合作", "数学：翻数学错题集第 1–2 期，勾出 3 道曾经漏负号的题明天重做"]}]}, {"dateKey": "2026-12-31", "md": "12/31", "weekday": "周四", "week": "第4周", "lesson": "数、英、地理、生物、语", "watch": ["查课内作业", "今晚翻地理（第 6 章 P115–126）＋生物红笔订正", "提醒数学先把本周错题自己订正"], "headline": "📅 12月31日（周四）今日清单", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内作业与自订正", "items": ["完成今天各科校内作业；地理、生物学习手册红笔订正；数学错题先自己订正"]}, {"title": "二、提分专项", "items": ["地生：地理记住发展中国家与发达国家分布、南北对话/南南合作（P116-122）", "数学：重做 3 道第 1–4 章期中老错题（符号、去括号、列代数式规范）", "英语：U5–U7 易错词 15 个复默＋跟读课文 5 分钟"]}]}, {"dateKey": "2027-01-01", "md": "1/1", "weekday": "周五", "week": "第4周", "lesson": "道法、语、英、数、历史", "watch": ["假期守住早睡早起节奏，带林克出门运动放松半天", "校内假期作业先写完一半，提分只花 45 分钟保手感"], "headline": "📅 1月1日（周五·元旦）轻量清单", "segments": [{"title": "一、假期校内作业", "items": ["完成元旦假期校内作业至少一半"]}, {"title": "二、轻量提分", "items": ["数学：整理全册三色错题本，挑 3 道黄色粗心题重做（不跳步、不漏负号）", "英语：U1–U4 错词本复默 15 个＋用 5 句话写一段节日小短文", "语文：对照《语文阅读答题公式》再练 1 篇阅读（专练赏析和主旨题）"]}], "footer": ""}, {"dateKey": "2027-01-02", "md": "1/2", "weekday": "周六", "week": "第4周", "lesson": "弹性补漏＋大块攻坚", "watch": ["先清完所有假期校内作业和本周欠账", "陪做《地理填充图册》5.4＋第 6 章收尾", "验收数学 15 分钟限时 5 题"], "headline": "📅 1月2日（周六）今日清单", "segments": [{"title": "一、校内作业与补漏", "items": ["写完剩余假期校内作业＋清掉本周欠账"]}, {"title": "二、周末攻坚", "items": ["地理：完成《地理填充图册》5.4 世界气候类型＋第 6 章对应页，全册气候图再认一遍", "数学：限时 15 分钟做 5 道全册基础综合题（计算＋解方程＋线段/角度）", "道法：熟读第 12 课《端正人生态度》（P90-94：顺境不骄、逆境不馁）并练 1 道材料题"]}], "footer": ""}, {"dateKey": "2027-01-03", "md": "1/3", "weekday": "周日", "week": "第4周", "lesson": "小测准备＋名著＋周一预习", "watch": ["核对假期校内作业全部装袋", "抽测道法第 12–13 课（P90–100）核心考点填空", "验收《西游记》高频情节", "提醒林克把明天期末复习要用的全册错题本、复习提纲放进书包"], "headline": "📅 1月3日（周日）今日清单", "footer": "⏰ 22:15 前睡觉", "segments": [{"title": "一、提分与小测准备", "items": ["道法：背熟第 12 课（P90）与第 13 课《实现人生价值》（P95）核心考点填空，找大人抽测", "语文：梳理《西游记》上册主要人物与经典情节＋复默《诫子书》《狼》重点注释", "英语：U5–U7 重点句型（can / what time / 日期序数词）各仿写 2 句"]}, {"title": "二、下周期末复习准备", "items": ["整理书包：把各科期末复习提纲、错题本、作业袋按周一课表装齐"]}]}, {"dateKey": "2027-01-04", "md": "1/4", "weekday": "周一", "week": "第5周", "lesson": "英、语、道法、数", "watch": ["查今日各科课内复习卷与红笔订正", "验收语文全册必背古诗文总摸底（错字抄 5 遍）", "提醒把明天要讲评的复习卷里不会的题提前圈出来"], "headline": "📅 1月4日（周一）期末总复盘 ①", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内复习作业", "items": ["先完成今天老师发的各科复习卷与红笔订正（反向题圈“不”，草稿分列），圈出明天讲评要重点听的题"]}, {"title": "二、专题总复盘", "items": ["语文：全册必背古诗文易错句总默写（第4课、期中/期末古诗8首、《论语》《诫子书》），错字抄 5 遍", "数学：复习第 1–3 章（有理数混合运算、绝对值双解、代数式规范），重做 4 道错题", "英语：SU1–U4 错词本总听写 20 个＋3 道补全句子"]}]}, {"dateKey": "2027-01-05", "md": "1/5", "weekday": "周二", "week": "第5周", "lesson": "数、英、语、地理、历史、道法", "watch": ["查今日课内复习卷", "地理对照课本插图＋《地理填充图册》抽查三块：经纬网与地球运动（P18–35）、六大板块（P53）、世界气温降水与气候类型（P86–112）"], "headline": "📅 1月5日（周二）期末总复盘 ②", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内复习作业", "items": ["完成今天各科复习卷与红笔订正；地理复习卷/学习手册有错立刻红笔订正"]}, {"title": "二、专题总复盘", "items": ["地理：翻《地理填充图册》和课本，口述经纬网判读、板块运动、世界气候类型特点", "数学：复习第 4–5 章（去括号合并同类项、解一元一次方程去分母/应用题），做 4 道题", "英语：U5–U7 错词总听写 20 个＋3 道看图写句"]}]}, {"dateKey": "2027-01-06", "md": "1/6", "weekday": "周三", "week": "第5周", "lesson": "生物、语、数、英", "watch": ["查课内复习卷", "生物验收全册易混专有名词默写（课本原词）＋三层错题本"], "headline": "📅 1月6日（周三）期末总复盘 ③", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内复习作业", "items": ["完成今天各科复习卷与红笔订正；生物错题立刻红笔订正"]}, {"title": "二、专题总复盘", "items": ["生物：默写全册高频易错专有名词 15 个（原核细菌/真核真菌/无细胞病毒/界门纲目科属种等）＋过生物错题本", "数学：复习第 6 章（展开图、线段中点双解、角平分线、余补角），做 4 道题", "英语：练 1 篇七选五＋3 道连词成句"]}]}, {"dateKey": "2027-01-07", "md": "1/7", "weekday": "周四", "week": "第5周", "lesson": "数、英、地理、生物、语", "watch": ["查课内复习卷与数学先自订正", "数学按张老师三色法，今天专刷橙色题（点拨即通类）"], "headline": "📅 1月7日（周四）期末总复盘 ④", "footer": "⏰ 作业装袋，22:15 前睡觉", "segments": [{"title": "一、课内复习作业与自订正", "items": ["完成今天各科复习卷与红笔订正；数学复习卷错题先自己订正再对答案"]}, {"title": "二、专题总复盘", "items": ["数学：打开三色错题本，专做 5 道“橙色题”（点拨就会的题），讲清思路", "语文：复习《世说新语》《论语》《诫子书》《狼》《寓言二则》重点词解＋《语文阅读答题公式》", "英语：熟读并仿写 1 篇期末高频小作文（朋友/校园/社团/一天/生日任选 1 篇）"]}]}, {"dateKey": "2027-01-08", "md": "1/8", "weekday": "周五", "week": "第5周", "lesson": "道法、语、英、数、历史", "watch": ["查课内复习卷与周五讲评错题", "道法抽测第 8–13 课核心考点", "历史口述秦汉与三国两晋南北朝主线"], "headline": "📅 1月8日（周五）期末总复盘 ⑤", "footer": "⏰ 22:15 前睡觉", "segments": [{"title": "一、课内复习作业", "items": ["完成今天各科复习卷与红笔订正，把所有期末复习卷按科装进文件袋"]}, {"title": "二、专题总复盘", "items": ["道法：过一遍《学习指导》第 8–13 课核心考点＋判断说理/体现类答题步骤", "历史：口述秦汉＋三国两晋南北朝主线，重看材料题错题（分点＋抄材料）", "数学：打开三色错题本，专做 4 道“黄色粗心题”（零失误过关）"]}]}, {"dateKey": "2027-01-09", "md": "1/9", "weekday": "周六", "week": "第5周", "lesson": "弹性补漏＋大块攻坚", "watch": ["先清周末校内复习作业", "用 1 份期末基础＋中档卷给数学练限时手感（盯草稿分列、不空步骤）", "地理再翻一遍《填充图册》易错图"], "headline": "📅 1月9日（周六）考前实战演练", "segments": [{"title": "一、校内复习作业", "items": ["完成老师布置的周末期末复习作业与红笔订正"]}, {"title": "二、考前手感", "items": ["数学：限时练基础与中档题（只抓选择填空＋前 5 道解答题，草稿分列、不漏负号）", "英语：全学期错词本再过一遍＋补全句子/看图写句各 3 题", "地理：翻《地理填充图册》错点，重点盯经纬网＋气候类型"]}], "footer": ""}, {"dateKey": "2027-01-10", "md": "1/10", "weekday": "周日", "week": "第5周", "lesson": "小测准备＋名著＋周一预习", "watch": ["不再刷陌生难题", "和林克把语英默写、生物原词、地理易混图、数学黄色粗心点收拢成考前最后 3 天只看的薄清单", "22:00 前睡觉"], "headline": "📅 1月10日（周日）考前大扫除", "footer": "⏰ 22:00 前睡觉", "segments": [{"title": "一、考前清零", "items": ["语英：语文古诗文易错字最后默一遍＋英语错词本最后默一遍", "地生史道：每科只看 5 分钟错题本里的易错原词和答题步骤"]}, {"title": "二、考前准备", "items": ["备齐黑笔、2B 铅笔、橡皮、直尺、量角器、圆规装进透明袋"]}]}, {"dateKey": "2027-01-11", "md": "1/11", "weekday": "", "week": "冲刺周", "lesson": "", "watch": ["坚决不学新题、不啃数学红色硬骨头题；", "每天只做老师布置的收尾任务＋看明天要考科目的黄/橙错题与易错默写字词；", "每晚 22:00 前上床，出门前只提醒四字诀：圈“不”、分点、分列、写工整。"], "headline": "📅 期末考试周 · 明晚考前 30 分钟", "footer": "⏰ 22:00 前上床，睡饱比多刷题更管用！", "segments": [{"title": "", "items": ["完成老师布置的考前收尾任务，不刷陌生难题", "只看明天考试科目的“黄/橙错题”和易错字词", "检查准考证、黑笔、2B 铅笔、橡皮、作图工具装进透明袋", "考场四字诀：圈“不”、分点、分列、写工整"]}]}]};
+const $ = (s)=>document.querySelector(s);
+const h = (tag, cls, text)=>{ const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; };
+
+// 今天
+function todayKey(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+const TODAY = todayKey();
+
+// localStorage
+const CK='lin-ke-plan-checks-v1';
+function loadChecks(){ try{ return JSON.parse(localStorage.getItem(CK)||'{}'); }catch(e){ return {}; } }
+function saveChecks(c){ try{ localStorage.setItem(CK, JSON.stringify(c)); }catch(e){} }
+let checks = loadChecks();
+
+// 复制
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){ return navigator.clipboard.writeText(t); }
+  return new Promise((res,rej)=>{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); res(); }catch(e){ rej(e); } document.body.removeChild(ta); });
+}
+
+// 构建复制文案
+function buildMessage(day){
+  const L=[day.headline||('📅 '+day.md+' '+day.weekday)];
+  if(day.watch && day.watch.length){ L.push('【家长盯】'); day.watch.forEach(w=>L.push('· '+w)); }
+  (day.segments||[]).forEach(seg=>{ if(seg.title) L.push('【'+seg.title+'】'); seg.items.forEach(it=>L.push('☐ '+it)); });
+  if(day.footer) L.push(day.footer);
+  return L.join('\n');
+}
+
+// 按周分组
+function weekGroups(){
+  const m=new Map();
+  DATA.days.forEach(d=>{ const k=d.week||'其他'; if(!m.has(k))m.set(k,[]); m.get(k).push(d); });
+  return Array.from(m.entries()).map(([label,days])=>({label,days}));
+}
+
+let selected=null;
+
+function render(){
+  const wrap = $('#weeks'); wrap.innerHTML='';
+  weekGroups().forEach(g=>{
+    const sec = h('section','week');
+    const tt = h('div','week-title');
+    tt.appendChild(h('span',null,g.label));
+    tt.appendChild(h('span','cnt', '('+g.days.length+'天)'));
+    sec.appendChild(tt);
+    const grid = h('div','grid');
+    g.days.forEach(d=>{
+      const isToday = d.dateKey===TODAY;
+      const isPast = d.dateKey && d.dateKey < TODAY;
+      const cls = 'cell' + (isToday?' today':'') + (isPast?' past':'') + (selected===d.dateKey?' sel':'');
+      const cell = h('div', cls);
+      cell.addEventListener('click',()=>{ selected = (selected===d.dateKey? null : d.dateKey); render(); if(selected){ setTimeout(()=>{ const el=document.querySelector('.cell.sel'); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'}); },40); } });
+      const top=h('div','d'); top.textContent=d.md;
+      cell.appendChild(top);
+      if(isToday) cell.appendChild(h('span','badge','今天'));
+      cell.appendChild(h('div','wd', d.weekday));
+      cell.appendChild(h('div','ls', d.lesson||''));
+      // 进度
+      let total=0, done=0;
+      (d.segments||[]).forEach((s,si)=>s.items.forEach((it,ii)=>{ total++; if(checks[d.dateKey+'|'+si+'|'+ii]) done++; }));
+      if(total) cell.appendChild(h('div','prog', done+'/'+total));
+      grid.appendChild(cell);
+    });
+    sec.appendChild(grid);
+    // 详情
+    if(selected && g.days.some(d=>d.dateKey===selected)){
+      const d = g.days.find(x=>x.dateKey===selected);
+      sec.appendChild(renderDetail(d));
+    }
+    wrap.appendChild(sec);
+  });
+  $('#daycount').textContent = DATA.days.length;
+}
+
+function renderDetail(day){
+  const box = h('div','detail');
+  const head = h('div','dhead');
+  head.appendChild(h('div','dtitle', day.headline || ('📅 '+day.md+' '+day.weekday)));
+  const btn = h('button','copybtn','复制当天任务');
+  btn.type='button';
+  btn.addEventListener('click',()=>{ copyText(buildMessage(day)).then(()=>{ btn.textContent='已复制'; btn.classList.add('done'); setTimeout(()=>{ btn.textContent='复制当天任务'; btn.classList.remove('done'); },1600); }).catch(()=>{ btn.textContent='复制失败'; }); });
+  head.appendChild(btn);
+  box.appendChild(head);
+  const meta = h('div','dmeta');
+  const w = h('span','w', day.week||''); meta.appendChild(w);
+  let total=0, done=0;
+  (day.segments||[]).forEach((s,si)=>s.items.forEach((it,ii)=>{ total++; if(checks[day.dateKey+'|'+si+'|'+ii]) done++; }));
+  meta.appendChild(document.createTextNode(done+'/'+total+' 已完成'));
+  box.appendChild(meta);
+
+  // 家长盯
+  if(day.watch && day.watch.length){
+    const wbox = h('div','watch');
+    wbox.appendChild(h('div','watch-title','家长盯'));
+    const ul = h('ul');
+    day.watch.forEach((w,i)=>{
+      const key = day.dateKey+'|w|'+i;
+      const checked = !!checks[key];
+      const li = h('li','item'+(checked?' checked':''));
+      const label = h('label');
+      const inp = document.createElement('input'); inp.type='checkbox'; inp.checked=checked;
+      inp.addEventListener('change',()=>{ checks[key]=inp.checked; saveChecks(checks); render(); });
+      label.appendChild(inp);
+      label.appendChild(h('span','txt', w));
+      li.appendChild(label);
+      ul.appendChild(li);
+    });
+    wbox.appendChild(ul);
+    box.appendChild(wbox);
+  }
+
+  // 三段式
+  (day.segments||[]).forEach((seg,si)=>{
+    const sb = h('div','seg');
+    if(seg.title) sb.appendChild(h('div','seg-title','【'+seg.title+'】'));
+    const ul = h('ul','items');
+    seg.items.forEach((it,ii)=>{
+      const key = day.dateKey+'|'+si+'|'+ii;
+      const checked = !!checks[key];
+      const li = h('li','item'+(checked?' checked':''));
+      const label = h('label');
+      const inp = document.createElement('input'); inp.type='checkbox'; inp.checked=checked;
+      inp.addEventListener('change',()=>{ checks[key]=inp.checked; saveChecks(checks); render(); });
+      label.appendChild(inp);
+      label.appendChild(h('span','txt', it));
+      li.appendChild(label);
+      ul.appendChild(li);
+    });
+    sb.appendChild(ul);
+    box.appendChild(sb);
+  });
+
+  if(day.footer) box.appendChild(h('div','dfoot', day.footer));
+  return box;
+}
+
+render();
+</script>
+</body>
+</html>
